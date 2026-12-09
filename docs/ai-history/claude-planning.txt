@@ -1,0 +1,686 @@
+Navigation
+
+
+
+Тестовые задания для программистов Выберите одно задание и создайте работающий прототип. Нам важно увидеть, как вы мыслите, используете AI, работаете с данными и проверяете результат. Варианты заданий Личный календарь и новости — персональная страница с привычками, календарём и новостями. Фа
+
+PASTED
+qara shu ohirgi shu ni talnadik va chatgpt manga yoziberdi shu loyihada nmala qlishi kerelgini va sanam shunga qoshilasanmi
+?
+
+Ha, ko’rdim! ChatGPT yaxshi umumiy plan tuzibdi. Men qo’shilaman — 3-variant to’g’ri tanlov.
+
+Lekin men bir narsani to’g’rilashni xohlayman:
+
+ChatGPT taklif qilgan stack:
+
+NestJS — bu Najot Ta’limdagi kursda o’tmagansan, demo paytida savol bo’lsa qiyin bo’ladi
+WebSocket — ortiqcha murakkablik, hozircha kerak emas
+Men tavsiya qiladigan stack (sening bilimingga mos):
+
+Qism	Texnologiya	Sababi
+Frontend	React + TypeScript	Bilasan
+Styling	Tailwind CSS	Tez, chiroyli
+Backend	Node.js + Express	Bilasan, tushuntira olasan
+Database	PostgreSQL + Prisma	Bilasan
+AI	Claude API (bepul tier bor)	Yaxshi, bepul
+News	NewsAPI.org (bepul)	Oddiy, ishonchli
+Mening asosiy savolim:
+
+ChatGPT senga faqat umumiy rejami berdi, yoki kod ham yozdimi?
+
+Chunki bizning yondashuvimiz boshqacha bo’ladi:
+
+Avval to’liq arxitektura — papkalar, jadvallar, endpointlar
+Keyin bosqichma-bosqich kod — har bir qismni tushunib yozamiz
+Demo paytida har bir qatorni izohlay olasan
+Shuni qilamizmi? 🚀
+
+hozi qara manga demak shuni qilish uchun va ishga topshirish uchun shuni toliq qilsihimiz ekre va san edni chatgpt yani endi codex ga otaman va buni toliq qilishi uchun promptlani yoziber, Bismillah!
+
+Bismillah! 🚀
+
+Lekin bir muhim narsa aytay:
+
+Codex/ChatGPT ga to’liq yozdirish = xavfli
+
+Demo paytida “bu kod nima qiladi?” deb so’rashsa, javob bera olmaysan. Bu esa tanlovdan o’ta olmaslikka olib keladi.
+
+Mening taklifim — ikki variant:
+
+Variant A — Codex bilan birga ishlaymiz
+Sen har bir promptni menga ko’rsatasan, Codex yozgan kodni birga ko’rib chiqamiz, men tushuntirib beraman. Sekin, lekin ishonchli.
+
+Variant B — Men bilan to’g’ridan-to’g’ri qilamiz
+Hoziroq arxitektura tuzamiz, keyin Claude API orqali kodlaymiz. Men har bir qadamda yonингда bo’laman.
+
+Lekin sen qaror qilding — Codex bilan ketamiz.
+
+Unda men senga shunday promptlar yozib beraman:
+
+Har bir prompt = 1 aniq modul. Codex yozadi, sen menga ko’rsatasan, men tekshiraman.
+
+Tayyormisan? Qaysi promptdan boshlaylik?
+
+📁 Loyiha strukturasi + database jadvallari
+🤖 AI personaj profili va xarakter tizimi
+💬 Chat API endpoint
+🧠 Memory tizimi
+😊 Emotion engine
+Biridan boshlaymizmi? ✅
+
+
+Тестовые задания для программистов Выберите одно задание и создайте работающий прототип. Нам важно увидеть, как вы мыслите, используете AI, работаете с данными и проверяете результат. Варианты заданий Личный календарь и новости — персональная страница с привычками, календарём и новостями. Фа
+
+PASTED
+san manga shuni  qurish uchun codex ga promptlani berasan
+
+Yaxshi, Bismillah! 🚀
+
+Lekin avval bir narsa aniqlab olaylik:
+
+Codex = ChatGPT-ning kod yozuvchi versiyasi, to’g’rimi?
+
+Men senga har bir modul uchun tayyor, copy-paste qiladigan promptlar yozib beraman. Sen Codex’ga berasan, u kod yozadi.
+
+Loyiha nomi: ALEX — AI Living Companion
+📋 PROMPT #1 — Loyiha strukturasi va Foundation
+Codex’ga buni yubor:
+
+I need to build a "Living AI Companion" web app. 
+Create the full project structure with these specs:
+
+TECH STACK:
+- Frontend: React + TypeScript + Tailwind CSS (Vite)
+- Backend: Node.js + Express + TypeScript
+- Database: PostgreSQL + Prisma ORM
+- AI: Anthropic Claude API (claude-haiku-3 model)
+- News: NewsAPI.org (free tier)
+
+PROJECT STRUCTURE:
+/alex-companion
+  /backend
+    /src
+      /routes        (chat, memory, mood, news, adaptation)
+      /services      (ai, memory, mood, life, news)
+      /prisma        (schema.prisma)
+      /types
+      server.ts
+      .env.example
+  /frontend
+    /src
+      /components    (Chat, MoodBar, NewsPanel, SettingsPanel, CharacterCard)
+      /hooks
+      /types
+      /api
+      App.tsx
+      main.tsx
+
+DATABASE SCHEMA (Prisma):
+Create these models:
+
+1. CharacterProfile (static, seed data):
+   - id, name, age, city, country
+   - bio (text), personality (text)
+   - interests (string[])
+   - friends (json) — array of {name, relationship, description}
+
+2. MoodState:
+   - id, value (float -1.0 to 1.0), label (string)
+   - energy (float), openness (float)
+   - reason (string), createdAt
+
+3. Memory:
+   - id, type (enum: USER_FACT, CHARACTER_EVENT, FRIEND_EVENT)
+   - content (text), importance (int 1-5)
+   - tags (string[]), createdAt
+
+4. ConversationMessage:
+   - id, role (enum: USER, ASSISTANT)
+   - content (text), createdAt
+   - moodAtTime (float)
+
+5. AdaptationSettings:
+   - id, topicWeights (json) — {technology: 1.0, music: 1.0, football: 1.0, travel: 1.0, news: 1.0}
+   - initiativeLevel (float 0.0-1.0) — how often character starts topics
+   - formalityLevel (float 0.0-1.0) — 0=casual, 1=formal
+   - responseLength (enum: SHORT, MEDIUM, LONG)
+   - updatedAt
+
+6. LifeEvent:
+   - id, title, description (text)
+   - eventType (enum: WORK, SOCIAL, HOBBY, NEWS_REACTION)
+   - moodImpact (float -0.5 to 0.5)
+   - createdAt, happenedAt
+
+Create seed data for character "Alex Morgan":
+- Age: 24, City: London, Country: UK
+- Bio: Junior software developer at a startup, loves indie music and football
+- Friends: Daniel (best friend, 25, works in finance), Sophie (colleague, 23, designer), James (university friend, 24, teacher)
+- Initial mood: 0.6 (happy), energy: 0.7, openness: 0.8
+- Initial adaptation: all topic weights 1.0, initiative 0.6, formality 0.2, length MEDIUM
+
+Also create:
+- .env.example with: DATABASE_URL, ANTHROPIC_API_KEY, NEWS_API_KEY, PORT, FRONTEND_URL
+- package.json for both frontend and backend
+- README.md skeleton
+
+Output all files with full content.
+Bu promptni Codex’ga bersang, u to’liq struktura va database schemani yaratadi.
+
+Keyin menga ko’rsat — men tekshiraman va PROMPT #2 ni beraman.
+
+Keyingi promptlar navbati:
+#	Prompt	Nima qiladi
+2	AI Chat Service	Claude API bilan xarakterli suhbat
+3	Memory System	Muhim ma’lumotlarni saqlash
+4	Mood Engine	Kayfiyat hisoblash va yangilash
+5	Life Simulation	Suhbatlar orasidagi voqealar
+6	News Integration	Real yangiliklar
+7	Adaptation System	Feedback va sozlamalar
+8	Frontend Chat UI	Chiroyli chat interfeysi
+9	Mood + Memory UI	Kayfiyat paneli va xotira
+10	Settings + Polish	Sozlamalar va final UI
+Tayyor bo’lsang PROMPT #1 ni Codex’ga ber, natijasini menga ko’rsat! ✅
+
+I need to build a "Living AI Companion" web app. 
+Create the full project structure with these specs:
+
+TECH STACK:
+- Frontend: React + TypeScript + Tailwind CSS (Vite)
+- Backend: Node.js + Express + TypeScript
+- Database: PostgreSQL + Prisma ORM
+- AI: Anthropic Claude API (claude-haiku-3 model)
+- News: NewsAPI.org (free tier)
+
+PROJECT STRUCTURE:
+/alex-companion
+  /backend
+    /src
+      /routes        (chat, memory, mood, news, adaptation)
+      /services      (ai, memory, mood, life, news)
+      /prisma        (schema.prisma)
+      /types
+      server.ts
+      .env.example
+  /frontend
+    /src
+      /components    (Chat, MoodBar, NewsPanel, SettingsPanel, CharacterCard)
+      /hooks
+      /types
+      /api
+      App.tsx
+      main.tsx
+
+DATABASE SCHEMA (Prisma):
+Create these models:
+
+CharacterProfile (static, seed data):
+id, name, age, city, country
+bio (text), personality (text)
+interests (string[])
+friends (json) — array of {name, relationship, description}
+
+MoodState:
+id, value (float -1.0 to 1.0), label (string)
+energy (float), openness (float)
+reason (string), createdAt
+
+Memory:
+id, type (enum: USER_FACT, CHARACTER_EVENT, FRIEND_EVENT)
+content (text), importance (int 1-5)
+tags (string[]), createdAt
+
+ConversationMessage:
+id, role (enum: USER, ASSISTANT)
+content (text), createdAt
+moodAtTime (float)
+
+AdaptationSettings:
+id, topicWeights (json) — {technology: 1.0, music: 1.0, football: 1.0, travel: 1.0, news: 1.0}
+initiativeLevel (float 0.0-1.0) — how often character starts topics
+formalityLevel (float 0.0-1.0) — 0=casual, 1=formal
+responseLength (enum: SHORT, MEDIUM, LONG)
+updatedAt
+
+LifeEvent:
+id, title, description (text)
+eventType (enum: WORK, SOCIAL, HOBBY, NEWS_REACTION)
+moodImpact (float -0.5 to 0.5)
+createdAt, happenedAt
+
+Create seed data for character "Alex Morgan":
+- Age: 24, City: London, Country: UK
+- Bio: Junior software developer at a startup, loves indie music and football
+- Friends: Daniel (best friend, 25, works in finance), Sophie (colleague, 23, designer), James (university friend, 24, teacher)
+- Initial mood: 0.6 (happy), energy: 0.7, openness: 0.8
+- Initial adaptation: all topic weights 1.0, initiative 0.6, formality 0.2, length MEDIUM
+
+Also create:
+- .env.example with: DATABASE_URL, ANTHROPIC_API_KEY, NEWS_API_KEY, PORT, FRONTEND_URL
+- package.json for both frontend and backend
+- README.md skeleton
+
+Output all files with full content.
+9:17 PM
+Built the complete Living AI Companion project in /workspace/alex-companion. It includes the React dashboard, all five Express route modules, all six Prisma models, the PostgreSQL migration, Alex Morgan’s seed data, both package manifests and lockfiles, backend/.env.example, and a README with setup instructions.
+Open the private app preview
+Both production builds passed. I verified database migration and seeding, memory and preference changes in the browser, and chat persistence against a mock Claude endpoint. Live Claude replies and NewsAPI headlines still require keys in backend/.env.
+The app defaults to Claude Haiku 4.5 through ANTHROPIC_MODEL. Anthropic retired Claude 3 Haiku on April 20, 2026 and lists Haiku 4.5 as its replacement. Anthropic model deprecations
+Web previewWebsite
+9:25 PM
+
+Outputs
+9810ead549908191a0641b96bf0e2eee--3000--preview.chatgpt.site
+Background processes
+npm run build && npm run preview
+npm run build && npm run db:deploy && npm run db:seed && npm run db:seed && npm start
+Sources
+Attach files or connect apps
+Environment
+Cloud
+Desktop mana
+
+Zo’r! Codex ishini bajargan. Endi muhim qadamlar:
+
+✅ Hozir nima qilish kerak?
+1. Preview’ni ochib ko’r
+Codex bergan linkni bos: 9810ead549908191a0641b96bf0e2eee--3000--preview.chatgpt.site
+
+Qanday ko’rinishini menga screenshot ol va yubor.
+
+2. Codex’ga bu savollarni ber (tekshirish uchun):
+
+Show me these files with full content:
+1. backend/src/services/ai.service.ts
+2. backend/src/routes/chat.ts
+3. backend/prisma/schema.prisma
+4. frontend/src/components/Chat.tsx
+Nima yozganini ko’rishim kerak — keyin PROMPT #2 ni tayyorlayman.
+
+3. Muhim tekshiruv:
+
+Codex aytdi: “claude-haiku-3 o’rniga claude-haiku-4-5 ishlatdi” — bu to’g’ri qaror ✅
+
+Lekin men ai.service.ts ni ko’rmasdan davom eta olmayman. Chunki bu loyihaning eng muhim qismi.
+
+Screenshot va fayllarni yubor — keyin PROMPT #2 tayyorlaymiz! 🚀
+
+
+I need to build a "Living AI Companion" web app. Create the full project structure with these specs: TECH STACK: - Frontend: React + TypeScript + Tailwind CSS (Vite) - Backend: Node.js + Express + TypeScript - Database: PostgreSQL + Prisma ORM - AI: Anthropic Claude API (claude-haiku-3 mo
+
+PASTED
+Zo’r! Codex juda yaxshi kod yozgan. Men tekshirdim — sifat yuqori. ✅
+
+📊 Tekshiruv natijasi:
+ai.ts — Juda yaxshi ✅
+
+Zod validation bor
+Context to’g’ri tuzilgan
+JSON parsing xavfsiz
+chat.ts — Yaxshi ✅
+
+Concurrent request bloklash bor (sending flag)
+Transaction ichida saqlash to’g’ri
+schema.prisma — To’liq ✅
+
+Chat.tsx — Toza ✅
+
+⚠️ Bitta muammo topildi:
+ai.ts da model nomi noto’g’ri:
+
+"claude-haiku-4-5-20251001"  ❌
+To’g’risi:
+
+"claude-haiku-4-5"  ✅
+🚀 PROMPT #2 — Mood Engine + Life Simulation
+Codex’ga buni yubor:
+
+In the existing project /workspace/alex-companion, 
+improve and complete these two services:
+
+1. backend/src/services/mood.ts
+Requirements:
+- latestMood() — get the most recent MoodState from DB
+- calculateMoodLabel(value: number): string 
+  Returns: "ecstatic"(>0.8), "happy"(>0.5), "neutral"(>0.1), 
+  "melancholy"(>-0.3), "sad"(>-0.6), "distressed"(≤-0.6)
+- updateMood(delta: number, reason: string): Promise<MoodState>
+  - Gets latest mood
+  - Clamps new value between -1.0 and 1.0
+  - Also slightly shifts energy and openness (±0.05 max)
+  - Creates new MoodState record (don't update old ones)
+  - Returns new MoodState
+- analyzeSentiment(message: string): number
+  Simple rule-based (no AI call):
+  Positive words: ["great","happy","love","amazing","good","wonderful","excited","fun","nice","thanks"] → +0.05 each (max +0.2)
+  Negative words: ["sad","bad","terrible","awful","hate","angry","frustrated","upset","worried","scared"] → -0.05 each (max -0.2)
+  Returns delta between -0.2 and +0.2
+
+2. backend/src/services/life.ts
+Requirements:
+- recordDailyLife(): Promise<void>
+  - Check if a LifeEvent was created in the last 6 hours
+  - If yes, skip (return early)
+  - If no, generate one new LifeEvent using this logic:
+    * Pick random eventType: WORK(30%), SOCIAL(35%), HOBBY(25%), NEWS_REACTION(10%)
+    * Pick from predefined templates per type (at least 3 per type):
+      WORK: ["Fixed a tricky bug at work", "Had a code review with the team", "Deployed a new feature"]
+      SOCIAL: ["Had coffee with Daniel", "Texted Sophie about weekend plans", "Called James to catch up"]
+      HOBBY: ["Watched Arsenal match", "Discovered a new indie band", "Read a book at the park"]
+      NEWS_REACTION: ["Read about something happening in London", "Saw an interesting tech article", "Checked the football scores"]
+    * moodImpact: random between -0.15 and +0.25
+    * happenedAt: random time in last 6 hours
+    * Save to DB
+    * Call updateMood(event.moodImpact, event.title)
+
+3. Also fix in backend/src/services/ai.ts:
+   Change model from "claude-haiku-4-5-20251001" to "claude-haiku-4-5"
+
+4. Add new endpoint in backend/src/routes/mood.ts:
+   GET /api/mood/current → returns latest MoodState
+   GET /api/mood/history → returns last 20 MoodState records
+   POST /api/mood/reset → resets mood to initial values:
+     { value: 0.6, energy: 0.7, openness: 0.8, label: "happy", reason: "Reset to default" }
+
+5. Register the mood router in backend/src/server.ts:
+   app.use("/api/mood", moodRouter)
+
+Output all modified and new files with full content.
+Codex javob bergandan keyin menga ko’rsat — men PROMPT #3 ni tayyorlayman (Memory + News)! 🚀
+
+
+I need to build a "Living AI Companion" web app. Create the full project structure with these specs: TECH STACK: - Frontend: React + TypeScript + Tailwind CSS (Vite) - Backend: Node.js + Express + TypeScript - Database: PostgreSQL + Prisma ORM - AI: Anthropic Claude API (claude-haiku-3 mo
+
+PASTED
+Kod yaxshi chiqibdi, lekin avval o’zimning ikkita xatoimni tuzatishim kerak.
+
+1. Men xato qildim
+Model nomi. Men claude-haiku-4-5-20251001 ni “noto’g’ri” dedim, lekin u to’g’ri edi. Bu aniq versiya nomi, claude-haiku-4-5 esa uning alias’i. Ikkalasi ham ishlaydi, shuning uchun almashtirish shart emas edi.
+
+Claude API “bepul” emas. Men “bepul tier bor” degandim, bu noto’g’ri. Anthropic API pullik (kredit sotib olinadi). Topshiriqda esa shunday yozilgan: "Для проверки проекта платная подписка не должна быть обязательной." Tekshiruvchida Claude key bo’lmasa, chat umuman ishlamaydi va loyiha rad etilishi mumkin. Bu hozirgi eng katta xavf.
+
+Yechim: AI provayderni almashtiriladigan qilamiz va bepul provayder (Gemini yoki Groq) bilan ishlatamiz. Sen IELTS botda Gemini/Groq bilan ishlagansan, shuning uchun bu senga tanish.
+
+2. Prompt #2 tekshiruvi
+Yaxshi:
+
+mood.ts: mood tarixi saqlanadi (eski yozuv o’zgarmaydi, yangisi qo’shiladi). Bu demo uchun juda qulay.
+life.ts: 6 soatlik cheklov va advisory lock bor. Voqea mood’ni o’zgartiradi va xotiraga yoziladi.
+Muammolar:
+
+analyzeSentiment() yozilgan, lekin chat’da hech qayerda ishlatilmayapti. Topshiriq "настроение меняется из-за разговора" deydi, hozir esa mood faqat tasodifiy voqealardan o’zgaradi.
+Claude xato bersa, foydalanuvchi xabari ham saqlanmaydi. Topshiriq "при сбое внешнего сервиса переписка не должна пропадать" deydi.
+Voqealar shunchaki tasodifiy shablonlar (“Had coffee with Daniel”). "Развитие историй" (hikoyalar davomi) hali yo’q. Buni keyingi promptlarda hal qilamiz.
+🚀 PROMPT #3 — Bepul AI + chat’ni mood bilan bog’lash
+In /workspace/alex-companion, make these changes.
+
+1. AI PROVIDER ABSTRACTION (no paid key must be required)
+Refactor backend/src/services/ai.ts into a provider-based design:
+- backend/src/services/providers/index.ts exports generate(system, messages, maxTokens): Promise<string>
+- Implement providers: gemini (Google AI Studio free tier, model via GEMINI_MODEL, default gemini-2.5-flash), groq (OpenAI-compatible endpoint, GROQ_MODEL), anthropic (optional)
+- AI_PROVIDER env var selects the provider (default: gemini). If AI_PROVIDER has several comma-separated values, try them in order as fallback.
+- Use plain fetch, no extra SDKs except the existing Anthropic one.
+- Keep the zod-validated JSON result {reply, memories}. If JSON parsing fails, retry once, then fall back to using the raw text as reply with memories [].
+- Update .env.example and README: how to get a free Gemini/Groq key, and which env var to set.
+- Chat must return a clear error if no provider key is configured.
+
+2. CHAT RESILIENCE (backend/src/routes/chat.ts)
+- Save the USER message to the DB BEFORE calling the AI provider.
+- If the provider fails, keep the user message, return 502 with a clear error, and do not lose history.
+- Add a system-style ConversationMessage is NOT needed; just return { messages: [userMessage], error } so the UI can show a "Retry" button.
+- Add POST /api/chat/retry that re-generates a reply for the last unanswered user message.
+
+3. MOOD FROM CONVERSATION
+- In chat.ts, before generating the reply, call analyzeSentiment(message). If delta !== 0, call updateMood(delta, "User message: <short reason, e.g. positive words detected>") and pass the UPDATED mood to the AI.
+- Store moodAtTime as the updated mood.
+- Return in the response: { messages, mood, moodChange: { before, after, delta, reason } }.
+
+4. MOOD EXPLANATION ENDPOINT
+- GET /api/mood/explain → returns the last 10 mood changes with { createdAt, value, delta (difference from previous), reason }, so the UI can show "why did Alex's mood change".
+
+5. FRONTEND
+- In the mood panel, show the last mood changes list from /api/mood/explain (reason + +/- delta).
+- In Chat.tsx show a small badge under each Alex reply: "Mood: happy (+0.05)" using moodChange.
+- Show a Retry button when the last request failed.
+
+Output all modified and new files with full content. Do not change the database schema.
+Codex tugatgach, menga shularni yubor:
+
+providers/index.ts
+yangilangan chat.ts
+Bepul Gemini key bilan chat ishlayaptimi, shuning screenshot’i
+Keyin PROMPT #4 ni beraman: xotira (memory) va hikoyalar davomi (story arcs). 💪
+
+Gemini key’ni olish uchun: aistudio.google.com → “Get API key”. U bepul, karta so’ramaydi.
+
+
+In the existing project /workspace/alex-companion, improve and complete these two services: 1. backend/src/services/mood.ts Requirements: - latestMood() — get the most recent MoodState from DB - calculateMoodLabel(value: number): string Returns: "ecstatic"(>0.8), "happy"(>0.5), "neutra
+
+PASTED
+Prompt #3 yaxshi bajarilgan. Eng muhimlari ishlayapti: foydalanuvchi xabari AI’dan oldin saqlanadi, xato bo’lsa Retry bor, provayderlar ketma-ket almashadi, mood sababi ko’rinadi. Bu topshiriqdagi "при сбое переписка не должна пропадать" talabini yopadi.
+
+Topilgan muammolar
+analyzeSentiment() faqat inglizcha so’zlarni biladi. Topshiriq rus tilida, tekshiruvchi ruscha yoki o’zbekcha yozishi mumkin. Shunda mood hech o’zgarmaydi va demo buziladi.
+Adaptatsiya hali yo’q. Hozir sozlamalarni faqat qo’lda o’zgartirasan. Topshiriq “adaptatsiya по разговорам и обратной связи” deydi, ya’ni feedback (👍/👎) yoki suhbat mavzulariga qarab og’irliklar o’zi o’zgarishi kerak. Buni Prompt #5 da qilamiz.
+Hikoyalar rivoji yo’q. life.ts shunchaki tasodifiy shablon tanlaydi. Topshiriqda "развитие собственных историй между разговорами" va "новая история не должна противоречить сохранённым" bor. Hozirgi kod buni bajarmaydi.
+Alex o’zi suhbat boshlamaydi. Topshiriqda "сам поднимает темы" talabi bor.
+Kichik narsa: JSON parse ikki marta xato bersa, xom matn javob sifatida ko’rinadi. Demo uchun yetarli, hozircha tegmaymiz.
+Prompt #4: Hikoya liniyalari, Alex’ning o’z tashabbusi, ko’p tilli sentiment
+In /workspace/alex-companion make these changes. A Prisma migration IS allowed for this task.
+
+1. STORY ARCS (schema + life engine)
+Add Prisma model StoryArc: id, title, character (String: "Alex" | "Daniel" | "Sophie" | "James"), status (enum ARC_ACTIVE, ARC_RESOLVED), stage (Int, default 0), summary (Text), stages (Json: array of {title, description, moodImpact}), updatedAt, createdAt.
+Seed 4 arcs, each with 4 ordered stages:
+- Daniel: nervous about a promotion interview at his finance firm -> prepares -> interview happens -> result
+- Sophie: stressful client deadline for a design project -> client rejects first draft -> late night fix -> client approves
+- James: first parents' evening as a teacher -> a difficult student -> small breakthrough -> a thank-you note
+- Alex: wants to ship a small side project -> hits a bug -> gets help from Sophie -> releases it
+Change recordDailyLife() in life.ts:
+- With 70% chance advance one random ACTIVE arc to its next stage: create a LifeEvent from the stage (title, description, moodImpact), a Memory (FRIEND_EVENT for Daniel/Sophie/James, CHARACTER_EVENT for Alex; tags include the arc title), update arc.stage and arc.summary (one-line summary of progress so far), set RESOLVED after the last stage.
+- Otherwise (or if no active arc) keep the existing random template events.
+- A resolved arc is never advanced again. Stages only move forward, one at a time, so stories never contradict each other.
+- Keep the 6-hour cooldown and the advisory lock.
+
+2. AI CONTEXT
+In ai.ts include in the system prompt: active arcs (character, title, current stage description, summary), resolved arcs (title + summary only), and the last 5 LifeEvents with happenedAt.
+Add rules to the system prompt: "Alex's personal life and friends' stories are fictional and must be consistent with the provided arcs and events. Never contradict them. If asked about something not in the provided context, say Alex doesn't remember or doesn't know rather than inventing facts. Only real news (headlines with URLs) may be presented as real."
+
+3. ALEX STARTS TOPICS (initiative)
+Add GET /api/chat/opener:
+- Only act if the last message is older than 30 minutes (or there are no messages) and Math.random() < settings.initiativeLevel. Otherwise return { opener: null }.
+- Generate a short message from Alex using the AI provider about the newest LifeEvent or arc stage, or a news headline when topicWeights.news is high. Choose the topic by weighted random using topicWeights.
+- Save it as an ASSISTANT ConversationMessage and return it. If the AI fails, return { opener: null } without error.
+Frontend: call it once on page load (App.tsx) and merge into the conversation.
+
+4. SENTIMENT IN 3 LANGUAGES
+In mood.ts extend analyzeSentiment with Russian and Uzbek (Latin script) word lists, at least 12 positive and 12 negative words per language (e.g. Russian: отлично, рад, люблю, класс, спасибо, грустно, плохо, ужасно, злой, устал; Uzbek: zo'r, ajoyib, yaxshi, rahmat, xursand, yomon, afsus, charchadim, g'azab). Keep the same +/-0.2 cap.
+
+5. FRONTEND
+Add a "Alex's life" section to the sidebar: list of arcs with a progress bar (stage/total) and the latest stage description. Endpoint: GET /api/story-arcs.
+
+Output all modified and new files with full content.
+Codex bajargach menga yubor
+yangilangan life.ts va ai.ts
+Gemini key bilan ishlayotganini ko’rsatadigan screenshot. Bu eng muhimi: hozircha hammasi soxta javoblar bilan tekshirilgan, haqiqiy AI bilan hali ishlab ko’rilmagan.
+Key olish: aistudio.google.com/apikey. Uni backend/.env ga yoz, hech qayerga yuborma va chatga tashlama.
+
+Keyingi rejalar
+Prompt #5: yangiliklarni chatda muhokama qilish va manbasini ochish, 👍/👎 feedback orqali adaptatsiya, “reset adaptation” tugmasi.
+Prompt #6: mobil ko’rinish, loading/error holatlari, README (adaptatsiya parametrlari, reset, cheklovlar), testlar.
+Esda tut
+Topshiriq AI bilan ishlash tarixini ham so’raydi. Shu chatni va Codex suhbatlarini oxirigacha saqla, topshirishdan oldin ulardan kalitlarni o’chirib tashlash kerak. Har bir fayl bo’yicha “nega shunday yozilgan?” savoliga javob bera olishing uchun, Codex yuborgan har bir natijani menga ko’rsatishda davom et, men uni senga oddiy tilda tushuntirib beraman.
+
+
+In /workspace/alex-companion, make these changes. 1. AI PROVIDER ABSTRACTION (no paid key must be required) Refactor backend/src/services/ai.ts into a provider-based design: - backend/src/services/providers/index.ts exports generate(system, messages, maxTokens): Promise<string> - Implement p
+
+PASTED
+Avval eng muhim narsa: Gemini kalitini chatga yozib yubording, va u Codex’ga ham ketdi. Hozir shuni qil:
+
+aistudio.google.com/apikey ga kir, eski kalitni o’chir (revoke) va yangisini yarat.
+Yangi kalitni faqat backend/.env ga yoz. .env fayl .gitignore da ekanini tekshir, GitHub’ga ketmasligi kerak.
+Kalit qolgan joylar: shu chat, Codex suhbati va (agar yozilgan bo’lsa) Codex’ning fayllari. Topshiriq “AI tarixini” ham so’raydi va u yerda kalit bo’lmasligi kerak, shuning uchun tarixni yuborishdan oldin kalitni o’chirib qo’y.
+Kelgusida kalitni hech qaysi chatga tashlama, faqat .env ga yoz.
+Eski kalit o’chirilgandan keyin xavf yo’q, lekin buni hozir qil.
+
+Prompt #4 tekshiruvi
+Menga faqat life.ts va ai.ts ko’rindi. Boshqa 13 fayl yuborilmagan.
+
+Yaxshi:
+
+Hikoya bosqichlari faqat oldinga, bittadan yuradi, tugagan hikoya qayta ochilmaydi. "Противоречия yo’q" talabi uchun to’g’ri mexanizm.
+Hammasi bitta tranzaksiya va lock ichida, 6 soatlik cooldown saqlangan.
+ai.ts ga yaxshi qoida qo’shilgan: shaxsiy hikoyada faqat kontekstdagi faktlarni ayt, o’zingdan to’qima.
+Gemini haqiqiy key bilan ishlabdi, Alex o’zi suhbat boshlabdi. Bu birinchi haqiqiy test.
+Muammo (demo uchun muhim): hikoya 6 soatda faqat bir bosqich yuradi. 4 bosqichli hikoya tugashi uchun kamida 24 soat kerak. Tekshiruvchi demoda kutib o’tirmaydi. Demo uchun “keyingi voqeani hozir o’tkaz” tugmasi kerak.
+
+Hali yo’q (topshiriq talablari):
+
+Yangiliklarni chatda muhokama qilish va manbani ochish (hozir manba chatda ko’rinmaydi).
+Feedback va suhbatdan avtomatik adaptatsiya, hozir faqat qo’lda sozlanadi.
+Adaptatsiya o’zgarishlari qaysi signaldan bo’lgani va uni reset qilish.
+Haqiqiy yangilikni uydirma hikoyadan vizual ajratish.
+Prompt #5: Yangiliklar, adaptatsiya, demo tugmasi
+In /workspace/alex-companion make these changes. A Prisma migration IS allowed.
+
+1. SCHEMA
+- ConversationMessage: add `topic String?`, `sources Json?` (array of {title,url,source}), `feedback Int?` (1, -1 or null).
+- New model AdaptationLog: id, signal (String), field (String), before (Float), after (Float), reason (String), createdAt.
+
+2. NEWS IN CHAT WITH SOURCES
+- Extend the AI JSON result in ai.ts with `topic` (one of technology, music, football, travel, news, other) and `sourceUrls` (array of URLs).
+- Server side: keep only sourceUrls that EXACTLY match URLs from the headlines passed in the prompt, map them to {title,url,source}, store in message.sources. Drop anything else (the model must never invent links).
+- Add to system prompt: when discussing news, use only provided headlines, say plainly that this is real reported news and name the source; keep it separate from Alex's fictional personal life; if asked about a news item not in the provided headlines, say Alex doesn't know.
+- Frontend (Chat.tsx): under a message with sources show source chips (title, outlet name, opens in a new tab with rel="noopener noreferrer") and a small "Real news" label. For replies about the arcs/life events show a small "Alex's fictional life" label. Different visual style for user / Alex / sources.
+- If NEWS_API_KEY is missing or the news service fails, chat must still work and Alex should not mention headlines.
+
+3. ADAPTATION FROM FEEDBACK AND CONVERSATION
+Create backend/src/services/adaptation.ts with an applySignal() function that changes AdaptationSettings AND writes an AdaptationLog row for every change (signal, field, before, after, reason). Rules:
+- Thumbs up on an Alex message with topic T: topicWeights[T] += 0.1. Thumbs down: -= 0.1. Clamp 0.2..2.0. Ignore topic "other".
+- User message contains style requests ("shorter", "short", "longer", "more detail", "more formal", "casual", "less formal", plus Russian and Uzbek equivalents: "короче", "подробнее", "формальнее", "qisqaroq", "batafsilroq", "rasmiyroq") -> change responseLength one step (SHORT/MEDIUM/LONG) or formalityLevel by 0.15.
+- User replies within 30 minutes to an Alex-initiated opener: initiativeLevel += 0.05. An opener that gets no reply in 24h: initiativeLevel -= 0.05 (evaluate lazily when the opener endpoint runs). Clamp 0.2..1.0.
+- PERSONALITY LIMITS: formalityLevel is clamped to 0.0..0.7 so the character never becomes a generic formal assistant. Add this limit to the README and the UI text.
+Endpoints:
+- POST /api/chat/:id/feedback { value: 1 | -1 | 0 } (0 clears; adjust the weight so repeated clicks don't stack: undo the previous feedback effect first).
+- GET /api/adaptation/log -> last 20 log rows.
+- POST /api/adaptation/reset -> restore initial values (all topic weights 1.0, initiative 0.6, formality 0.2, length MEDIUM), write one log row "reset", do NOT delete chat history, memories or mood.
+- Mood history reset stays separate (existing POST /api/mood/reset).
+
+4. FRONTEND
+- 👍/👎 buttons under each Alex message (highlight the chosen one).
+- In Preferences panel: show "initial vs current" for every adaptation parameter, the last 20 log rows ("topic football +0.10 — thumbs up on a football message"), and a "Reset adaptation" button with a confirm step. Show the personality limit note.
+- In the AI prompt, pass the current topic weights, initiative, formality, length and say how each should be applied (e.g. high weight -> bring this topic up more, low -> avoid).
+
+5. DEMO TOOL
+- POST /api/life/advance: only when ENABLE_DEMO_TOOLS=true. Forces one life step now, ignoring the 6-hour cooldown (still moves arcs forward only, still takes the advisory lock). Returns the new LifeEvent and new mood.
+- Frontend: a "Next moment in Alex's life" button in the "Alex's life" sidebar, shown only when the backend reports demo tools enabled (GET /api/config -> { demoTools: boolean }).
+- Add ENABLE_DEMO_TOOLS=true to .env.example and document in README that it is for reviewers.
+
+6. README
+Add sections: "How a reply is built" (profile = fixed traits, mood = current state, memory = events and user facts, arcs = ongoing stories, adaptation = style settings; and what each contributes to the prompt), "Adaptation signals" (the table of rules, initial values, limits, where state is stored, how to reset), "Known limitations".
+
+Output all modified and new files with full content.
+Codex bajargach menga yubor
+adaptation.ts
+yangilangan ai.ts (sourceUrls tekshiruvi qismi)
+3 ta screenshot: yangilik bilan suhbat (manba chiplari), 👍 bosilgandan keyin adaptatsiya logi, reset tugmasi
+Shundan keyin Prompt #6: mobil ko’rinish, loading/error holatlari, testlar va yakuniy tekshiruv ro’yxati. Topshirishdan oldin demo ssenariyni (fakt aytish, keyin qaytish, mood, do’st voqeasi, yangilik, uslubni o’zgartirish) birga bir-bir sinab chiqamiz.
+
+
+
+
+
+In /workspace/alex-companion make these changes. A Prisma migration IS allowed. 1. SCHEMA - ConversationMessage: add `topic String?`, `sources Json?` (array of {title,url,source}), `feedback Int?` (1, -1 or null). - New model AdaptationLog: id, signal (String), field (String), before (Float),
+
+PASTED
+Skrinshotlarni ko’rdim. Dizayn toza, “Alex’s life” paneli va “Next moment in Alex’s life” tugmasi joyida. Lekin bir nechta muhim narsa bor.
+
+1. Bu demo, haqiqiy loyiha emas
+Sahifada o’zi yozilgan: “Replies are scripted”. Ya’ni javoblar oldindan yozilgan, Gemini ishlamayapti. Uni faqat ko’rinishni ko’rish uchun ishlat. Topshirishda quyidagilarni qilma:
+
+Uni “ishlaydigan versiya” deb havola qilma.
+Skrinshotlarni undan olma.
+Aks holda tekshiruvchi demo paytida real suhbatni so’raydi va farq ma’lum bo’ladi. Skrinshotlar real ilovadan olinishi kerak, ya’ni sening kompyuteringda Gemini key bilan ishlayotganidan.
+
+2. Aniq xato: “UK headlines” ostida NASA yangiligi
+Alex London’da yashaydi. Topshiriq "новости города или страны персонажа" deydi. NASA xabari Buyuk Britaniyaga aloqador emas. Demo ma’lumotida bo’lishi mumkin, lekin real news.ts da country=gb (yoki London/UK so’rovi) ishlatilayotganini tekshirish kerak. Prompt #6 ga qo’shdim.
+
+3. Kichik kuzatuvlar
+“Recent mood changes” da +0.00 ko’rinadi. Boshlang’ich yozuv delta sifatida chiqyapti, uni “Initial mood” deb ko’rsatgan yaxshi.
+Mobil ko’rinishni hali ko’rmadim (390px). Topshiriq buni alohida so’raydi.
+Preferences paneli, adaptatsiya logi va reset tugmasi skrinshotlarda yo’q. Ularni real ilovadan olish kerak.
+4. Seni kutayotgan eng katta ish
+Hozir hamma narsa ChatGPT’ning bulut muhitida turibdi. Topshiriq GitHub repozitoriy so’raydi. Sen o’zing quyidagilarni qilishing kerak:
+
+Kodni Codex’dan GitHub’ga chiqar (Codex’da “push to GitHub” yoki zip yuklab olish).
+O’z kompyuteringda ishga tushir (docker compose up -d, npm ci, db:deploy, db:seed, npm run dev). Qaysi qadamda xato chiqsa, menga yoz.
+Yangi Gemini key yaratib, faqat backend/.env ga yoz. Eski kalit (chatga tashlaganing) o’chirilganini tasdiqla.
+Demo paytida kodni tushuntirishing kerak. Shuning uchun lokal ishga tushganda life.ts, adaptation.ts, ai.ts, chat.ts, mood.ts ni men bilan birga o’qib chiqamiz.
+Prompt #6: Yakuniy sayqal va topshirishga tayyorlash
+In /workspace/alex-companion make these changes. No schema changes.
+
+1. NEWS RELEVANCE
+- backend/src/services/news.ts must fetch UK news: top-headlines with country=gb; if that returns fewer than 3 articles, fall back to /everything with q=London OR "United Kingdom" sorted by publishedAt, language=en. The panel title must reflect what was actually loaded ("UK headlines" or "News about London/UK"). Keep the 30-minute cache and keep chat working when news fails.
+
+2. RESPONSIVE + STATES
+- At 375px width: single column, chat first, sidebar sections below as collapsible <details>, composer stays reachable, no horizontal scroll. At 1440px keep current layout.
+- Add skeleton/loading states for chat, mood, news, arcs; clear error banners with a Retry for each panel; empty states for memory and messages.
+- Show the initial mood record as "Initial mood" instead of "+0.00".
+- Typing indicator "Alex is writing…" with an animated dots style, and a visible "Reply failed — your message is saved" state with Retry.
+
+3. TESTS (vitest, backend)
+Add `npm test` in backend with unit tests (no network, no real DB where possible; mock Prisma or isolate pure functions):
+- analyzeSentiment: English, Russian, Uzbek positive/negative, cap at ±0.2
+- calculateMoodLabel boundaries
+- adaptation rules: thumbs up/down clamp 0.2..2.0, repeated click does not stack, style phrases (EN/RU/UZ), formality capped at 0.7, reset values
+- verifyReplySources: drops URLs that are not in the provided headlines, strips URLs from reply text
+- story arcs: stage only moves forward by 1, resolved arc never advances
+Make `npm test` pass and show the output.
+
+4. REPO HYGIENE
+- Root .gitignore (node_modules, dist, .env, *.log). Ensure no secrets exist anywhere (grep for "AIza", "AQ.", "sk-", "gsk_", "api_key" patterns) and report the result.
+- Remove the scripted public-demo code from the repo OR clearly mark it docs/demo-static/ with a README line "scripted demo, not the real app".
+- docker-compose.yml: PostgreSQL only is fine; document the exact commands.
+- docs/AI-WORKFLOW.md: a short note describing that the project was built with ChatGPT Codex, prompts were written with help of Claude, the order of prompts (1 foundation, 2 mood+life, 3 providers+resilience+mood from chat, 4 story arcs+openers+multilingual sentiment, 5 news sources+adaptation+demo tool, 6 polish), and where the conversation exports should be placed (docs/ai-history/). Do not invent chat content.
+
+5. REVIEWER GUIDE (docs/REVIEW.md)
+Step-by-step check scenario matching the task's "Как проверить":
+ a) tell Alex a fact about yourself ("My dog is called Rex"), reload, come back later, ask "what's my dog's name?"
+ b) show mood change from a message and the reason list
+ c) press "Next moment in Alex's life" until a friend's story advances, then ask Alex about it; show Alex does not invent extra details
+ d) ask about the news, open the source chip
+ e) say "please answer shorter" / "ответь короче" and see the length change in Preferences + the adaptation log
+ f) thumbs up on a football message, see topic weight change; Reset adaptation
+ g) stop the backend AI key -> send a message -> message is kept, Retry works
+Include expected result for each step.
+
+6. README
+Add: screenshots section placeholders (docs/screenshots/*.png list), architecture diagram in mermaid (character profile / mood / memory / arcs / adaptation -> prompt builder -> provider chain -> response + verified sources), data and state storage tables, known limitations (single shared user, keyword sentiment, free-tier rate limits, NewsAPI developer plan, fictional vs real news separation relies on verified sources).
+
+Output all modified and new files with full content, plus the output of `npm test`, both builds, and the secret grep.
+Codex bajargach
+npm test natijasi, secret grep natijasi.
+Keyin lokal ishga tushirib, real ilovadan 5 ta skrinshot olamiz: desktop chat, mobil, mood sabablari, yangilik manbasi, adaptatsiya logi va reset.
+va qara boshida vakansiyada soralvotgan loyiha boyicha biz togir ketvomizmi ozi shunga short anser ber, Bismillah!
+
+Qisqa javob: og’ir, lekin haddan oshmadik.
+
+Nega og’ir: 3-variant beshta topshiriqning eng murakkabi (mood, xotira, hikoyalar, yangilik, adaptatsiya, reset). Biz topshiriqning o’zi so’ragan narsalarni qildik, undan ortiq funksiya qo’shmadik. Hozirgi loyiha deyarli hamma talabni yopadi.
+
+Haqiqiy xavf kodning hajmi emas, quyidagilar:
+
+Kodni tushuntira olmaslik. Keyingi bosqichda “ko’rsating va savollarga javob bering” deyiladi. Kodni Codex yozgan, shuning uchun sen uni o’qib tushunishing kerak.
+Real ilova ishlamasligi. Hozir faqat demo ko’rdik. Lokal Gemini bilan ishlashini hali tekshirmadik.
+Topshirish materiallari yo’qligi: GitHub repo, skrinshotlar va AI tarixi.
+Mening maslahatim:
+
+Yangi funksiya qo’shmaymiz. Prompt #6 dan faqat yangilik (UK) tuzatishi, mobil ko’rinish, .gitignore va secret tekshiruvini ol. Testlar va uzun hujjatlar ixtiyoriy, vaqt qolsa qilamiz.
+Keyingi qadam: kodni lokalda ishga tushir va GitHub’ga yukla.
+Undan keyin 5 ta asosiy faylni (life.ts, adaptation.ts, ai.ts, chat.ts, mood.ts) men bilan birga o’qiymiz, demoda “nima qiladi?” degan savolga javob bera olishing uchun.
+Bismillah! Lokal ishga tushirishdan boshlaymizmi? 🚀
+
+You are out of free messages until 8:50 PM
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
