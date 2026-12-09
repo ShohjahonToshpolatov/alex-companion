@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MemoryType {
+  USER_FACT
+  CHARACTER_EVENT
+  FRIEND_EVENT
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
+
+enum ResponseLength {
+  SHORT
+  MEDIUM
+  LONG
+}
+
+enum EventType {
+  WORK
+  SOCIAL
+  HOBBY
+  NEWS_REACTION
+}
+
+model CharacterProfile {
+  id          String   @id @default(cuid())
+  name        String
+  age         Int
+  city        String
+  country     String
+  bio         String   @db.Text
+  personality String   @db.Text
+  interests   String[]
+  friends     Json
+}
+
+model MoodState {
+  id        String   @id @default(cuid())
+  value     Float
+  label     String
+  energy    Float
+  openness  Float
+  reason    String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Memory {
+  id         String     @id @default(cuid())
+  type       MemoryType
+  content    String     @db.Text
+  importance Int
+  tags       String[]
+  createdAt  DateTime   @default(now())
+
+  @@index([createdAt])
+}
+
+model ConversationMessage {
+  id         String      @id @default(cuid())
+  role       MessageRole
+  content    String      @db.Text
+  createdAt  DateTime    @default(now())
+  moodAtTime Float
+  topic      String?
+  sources    Json?
+  feedback   Int?
+  feedbackImpact Float @default(0)
+  fictionalLife Boolean @default(false)
+  isOpener Boolean @default(false)
+  openerEvaluatedAt DateTime?
+
+  @@index([createdAt])
+}
+
+model AdaptationSettings {
+  id              String         @id @default(cuid())
+  topicWeights    Json
+  initiativeLevel Float
+  formalityLevel  Float
+  responseLength  ResponseLength
+  updatedAt       DateTime       @updatedAt
+}
+
+model LifeEvent {
+  id          String    @id @default(cuid())
+  title       String
+  description String    @db.Text
+  eventType   EventType
+  moodImpact  Float
+  createdAt   DateTime  @default(now())
+  happenedAt  DateTime
+
+  @@index([happenedAt])
+}
+
+enum ArcStatus {
+  ARC_ACTIVE
+  ARC_RESOLVED
+}
+
+model StoryArc {
+  id        String    @id @default(cuid())
+  title     String
+  character String
+  status    ArcStatus @default(ARC_ACTIVE)
+  stage     Int       @default(0)
+  summary   String    @db.Text
+  stages    Json
+  updatedAt DateTime  @updatedAt
+  createdAt DateTime  @default(now())
+}
+
+model AdaptationLog {
+  id        String   @id @default(cuid())
+  signal    String
+  field     String
+  before    Float
+  after     Float
+  reason    String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: alex
+      POSTGRES_PASSWORD: alex
+      POSTGRES_DB: alex_companion
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alex -d alex_companion"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - alex_postgres:/var/lib/postgresql/data
+volumes:
+  alex_postgres:
